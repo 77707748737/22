@@ -1,0 +1,260 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* 左侧边栏 */
+.sidebar {
+    width: 280px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-header {
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.sidebar-header h1 {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* 游戏列表 */
+.game-list {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+.game-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: white;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.game-item:hover {
+    transform: translateX(5px);
+    border-color: #667eea;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.game-item.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: transparent;
+}
+
+.game-item.coming-soon {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.game-item.coming-soon:hover {
+    transform: none;
+    border-color: transparent;
+}
+
+.game-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-right: 15px;
+}
+
+.game-item.active .game-icon {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.game-info {
+    flex: 1;
+}
+
+.game-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.game-desc {
+    font-size: 12px;
+    color: #666;
+}
+
+.game-item.active .game-desc {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* 侧边栏底部 */
+.sidebar-footer {
+    padding: 15px;
+    background: rgba(102, 126, 234, 0.1);
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+}
+
+/* 右侧游戏区域 */
+.game-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: white;
+}
+
+.game-header {
+    padding: 20px 30px;
+    background: white;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.game-header h2 {
+    font-size: 24px;
+    color: #333;
+}
+
+.back-btn {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.game-content {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 欢迎页面 */
+.welcome-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.welcome-icon {
+    font-size: 80px;
+    margin-bottom: 30px;
+}
+
+.welcome-screen h2 {
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.welcome-screen p {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.welcome-tips {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.tip-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.tip-icon {
+    font-size: 24px;
+    margin-right: 15px;
+}
+
+.tip-text {
+    font-size: 16px;
+    color: #333;
+}
+
+/* 游戏iframe */
+.game-iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+    }
+    
+    .sidebar-header h1 {
+        font-size: 20px;
+    }
+    
+    .game-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+    }
+    
+    .game-title {
+        font-size: 14px;
+    }
+    
+    .game-desc {
+        font-size: 11px;
+    }
+}

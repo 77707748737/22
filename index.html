@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 游戏合集</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 左侧游戏列表 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>🎮 游戏合集</h1>
+            </div>
+            
+            <nav class="game-list">
+                <div class="game-item active" data-game="memory-game">
+                    <div class="game-icon">🧠</div>
+                    <div class="game-info">
+                        <div class="game-title">记忆配对</div>
+                        <div class="game-desc">考验你的记忆力</div>
+                    </div>
+                </div>
+                
+                <div class="game-item" data-game="reaction-game">
+                    <div class="game-icon">⚡</div>
+                    <div class="game-info">
+                        <div class="game-title">反应速度</div>
+                        <div class="game-desc">测试你的反应力</div>
+                    </div>
+                </div>
+                
+                <div class="game-item" data-game="snake-game">
+                    <div class="game-icon">🐍</div>
+                    <div class="game-info">
+                        <div class="game-title">贪吃蛇</div>
+                        <div class="game-desc">经典小游戏</div>
+                    </div>
+                </div>
+                
+                <div class="game-item" data-game="2048-game">
+                    <div class="game-icon">🔢</div>
+                    <div class="game-info">
+                        <div class="game-title">2048</div>
+                        <div class="game-desc">数字合成游戏</div>
+                    </div>
+                </div>
+                
+                <!-- 更多游戏可以在这里添加 -->
+                <div class="game-item coming-soon">
+                    <div class="game-icon">🎯</div>
+                    <div class="game-info">
+                        <div class="game-title">更多游戏</div>
+                        <div class="game-desc">敬请期待...</div>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <p>点击左侧图标开始游戏</p>
+            </div>
+        </aside>
+        
+        <!-- 右侧游戏区域 -->
+        <main class="game-area">
+            <div class="game-header">
+                <h2 id="current-game-title">记忆配对</h2>
+                <button class="back-btn" id="back-btn">← 返回主页</button>
+            </div>
+            
+            <div class="game-content">
+                <!-- 默认显示欢迎页面 -->
+                <div id="welcome-screen" class="welcome-screen">
+                    <div class="welcome-icon">🎮</div>
+                    <h2>欢迎来到游戏合集！</h2>
+                    <p>点击左侧的游戏图标开始游戏</p>
+                    <div class="welcome-tips">
+                        <div class="tip-item">
+                            <span class="tip-icon">🧠</span>
+                            <span class="tip-text">记忆配对 - 考验记忆力</span>
+                        </div>
+                        <div class="tip-item">
+                            <span class="tip-icon">⚡</span>
+                            <span class="tip-text">反应速度 - 测试反应力</span>
+                        </div>
+                        <div class="tip-item">
+                            <span class="tip-icon">🐍</span>
+                            <span class="tip-text">贪吃蛇 - 经典小游戏</span>
+                        </div>
+                        <div class="tip-item">
+                            <span class="tip-icon">🔢</span>
+                            <span class="tip-text">2048 - 数字合成</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 游戏iframe容器 -->
+                <iframe id="game-iframe" class="game-iframe" style="display: none;"></iframe>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
